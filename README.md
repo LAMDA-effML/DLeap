@@ -7,11 +7,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License"></a>
 </p>
 
-**DLeap** is a block-parallel speculative decoding framework grounded in a **retrieval perspective**: because a parallel backbone already captures most target tokens inside a small candidate pool per position, intra-block token dependencies can be restored by re-ranking these candidates with prompt context in parallel rather than generating tokens sequentially.
+**DLeap** (*Scaling Parallel Speculative Decoding via Conditional Context Retrieval*) is a block-parallel speculative decoding framework grounded in a **retrieval perspective**: because one parallel backbone pass already captures most target tokens inside a compact candidate pool per position, strong inter-token causality can be restored in parallel by querying cached context across candidate predecessors rather than generating tokens sequentially.
 
-- **Conditional Refinement Layer (CRL)**: Re-attends in parallel to the cached prompt and draft-block context for top candidate predecessors across all positions to build conditional score tables, followed by a lightweight table walk to trace a coherent draft sequence at single-pass speed.
-- **Calibrated Dynamic Verification (Null Candidate)**: Pairs CRL's conditional probabilities with a lightweight *Null Candidate* probe that estimates recall misses—when the target token falls outside the candidate pool—to truncate low-acceptance draft suffixes and avoid wasted target compute under high concurrency.
-- **Role-Aligned Loss**: Trains all components jointly from scratch to resolve the conflict between recall and selection—prioritizing broad candidate recall in the backbone, conditional accuracy in CRL, and acceptance calibration in the Null Candidate probe.
+- **Conditional Refinement Layer (CRL)**: Queries the cached context (read-only KV) in parallel across top candidate predecessors at all draft positions to score each candidate pool, followed by a fast table walk that selects a coherent draft sequence at single-pass speed.
+- **Role-Aligned Loss**: Trains all components jointly from scratch to decouple their inference-time roles, prioritizing broad candidate recall in the backbone, conditional selection accuracy in CRL, and acceptance calibration in the Null Candidate probe.
+- **Calibrated Dynamic Verification (Null Candidate)**: Pairs CRL's conditional probabilities with a lightweight *Null Candidate* probe that estimates recall misses when the target token falls outside the candidate pool, truncating low-acceptance draft suffixes to avoid wasted target compute under high concurrency.
 
 <p align="center">
   <img src="assets/dleap-architecture.png" alt="DLeap: Recall, Rerank (CRL), and Calibrated Dynamic Verification" width="100%">
@@ -79,14 +79,15 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
 
 ## Citation
 
-The paper is coming soon. In the meantime, if you use our checkpoints or inference engine, please cite this repository:
+If you find DLeap useful in your research or deployment, please cite our paper:
 
 ```bibtex
-@misc{lamda2026dleap,
-  title  = {{DLeap: Block-Parallel Speculative Decoding via Conditional Refinement}},
-  author = {{LAMDA-effML}},
-  year   = {2026},
-  url    = {https://github.com/LAMDA-effML/DLeap}
+@article{wu2026dleap,
+  title   = {{DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval}},
+  author  = {Hao-Cong Wu and Yu-Yang Qian and Song Yuan and Kunling He and Lanxiang Hu and Changyi Wan and Wuxun Xie and Daxin Jiang and Hao Zhang and Yibo Zhu and Peng Zhao},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://github.com/LAMDA-effML/DLeap}
 }
 ```
 
