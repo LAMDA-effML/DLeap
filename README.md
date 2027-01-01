@@ -3,7 +3,7 @@
 <p align="center">
   <a href="https://huggingface.co/lamda-effml"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-lamda--effml-yellow" alt="Hugging Face"></a>
   <a href="https://github.com/LAMDA-effML/vllm-dleap/tree/dleap"><img src="https://img.shields.io/badge/vLLM-vllm--dleap-green" alt="vLLM"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/Paper-Coming%20Soon-lightgrey" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.49871"><img src="https://img.shields.io/badge/arXiv-2612.49871-b31b1b.svg" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg" alt="License"></a>
 </p>
 
@@ -26,7 +26,7 @@
 | **Inference Engine** | [`LAMDA-effML/vllm-dleap`](https://github.com/LAMDA-effML/vllm-dleap/tree/dleap) | vLLM integration (`dleap` branch) with Fixed-Length & Null Candidate Dynamic Verification |
 | **Model Checkpoints** | [`huggingface.co/lamda-effml`](https://huggingface.co/lamda-effml) | Pretrained DLeap drafter checkpoints, evaluation results, and serving notes |
 | **Training Code** | *Coming soon* | Training codebase will be released in this repository |
-| **Paper** | *Coming soon* | Research paper on DLeap |
+| **Paper** | [`arXiv:2612.49871`](https://arxiv.org/abs/2612.49871) | *DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval* |
 
 ---
 
@@ -73,7 +73,7 @@ vllm serve Qwen/Qwen3.8-27B-FP8 \
 - [x] Pretrained checkpoints for `Qwen3.8-27B` and `Qwen3-8B (non-thinking)` on [Hugging Face](https://huggingface.co/lamda-effml)
 - [ ] `Qwen4-35B-A3B-DLeap` checkpoint
 - [ ] Training codebase
-- [ ] Paper
+- [x] Paper ([`arXiv:2612.49871`](https://arxiv.org/abs/2612.49871))
 
 ---
 
@@ -85,9 +85,9 @@ If you find DLeap useful in your research or deployment, please cite our paper:
 @article{wu2026dleap,
   title   = {{DLeap: Scaling Parallel Speculative Decoding via Conditional Context Retrieval}},
   author  = {Hao-Cong Wu and Yu-Yang Qian and Song Yuan and Kunling He and Lanxiang Hu and Changyi Wan and Wuxun Xie and Daxin Jiang and Hao Zhang and Yibo Zhu and Peng Zhao},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2612.49871},
   year    = {2026},
-  url     = {https://github.com/LAMDA-effML/DLeap}
+  url     = {https://arxiv.org/abs/2612.49871}
 }
 ```
 
